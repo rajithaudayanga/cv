@@ -1,3 +1,7 @@
+"use client";
+
+import React, { useRef } from "react";
+import { useReactToPrint } from "react-to-print";
 import { Navigation } from "@/components/CV/Navigation";
 import { HeroSection } from "@/components/CV/HeroSection";
 import { ProfessionalSummary } from "@/components/CV/ProfessionalSummary";
@@ -7,14 +11,19 @@ import { FeaturedProjects } from "@/components/CV/FeaturedProjects";
 import { Contact } from "@/components/CV/Contact";
 import { Footer } from "@/components/CV/Footer";
 import { ScrollToTop } from "@/components/CV/ScrollToTop";
+import { PrintCV } from "@/components/CV/PrintCV";
+
 export default function CVPage() {
-  // We can toggle this based on search parameters or build flags later
-  // True matches the "with Phone & Address" specific variations.
+  const contentRef = useRef<HTMLDivElement>(null);
+  const handlePrint = useReactToPrint({
+    contentRef,
+  });
+
   const showContactInfo = true;
 
   return (
     <>
-      <Navigation />
+      <Navigation onDownload={handlePrint} />
       
       {/* Semantic main tag for better SEO and ATS parsing */}
       <main className="max-w-6xl mx-auto px-6 py-12 md:py-20">
@@ -36,6 +45,11 @@ export default function CVPage() {
       
       <Footer />
       <ScrollToTop />
+
+      {/* Hidden PDF component for printing */}
+      <div className="hidden">
+        <PrintCV ref={contentRef} />
+      </div>
     </>
   );
 }
