@@ -1,10 +1,13 @@
 import { Linkedin, Github, Phone, MapPin, Send } from "lucide-react";
+import { cvData } from "@/data/cvData";
 
 interface ContactProps {
   showContactInfo?: boolean;
 }
 
 export function Contact({ showContactInfo = true }: ContactProps) {
+  const { personal } = cvData;
+
   return (
     <section className="py-20 border-t border-brand-accent/50" data-purpose="contact-section" id="contact">
       <div className="grid lg:grid-cols-2 gap-16 items-start">
@@ -22,24 +25,24 @@ export function Contact({ showContactInfo = true }: ContactProps) {
           
           <div className="grid sm:grid-cols-2 gap-4">
             {/* LinkedIn */}
-            <a href="#" className="bg-brand-secondary/50 p-4 rounded-custom border border-brand-accent/50 flex items-center gap-4 hover:bg-brand-secondary transition-all">
+            <a href={`https://${personal.contact.linkedin}`} target="_blank" rel="noopener noreferrer" className="bg-brand-secondary/50 p-4 rounded-custom border border-brand-accent/50 flex items-center gap-4 hover:bg-brand-secondary transition-all">
               <div className="w-10 h-10 rounded-full bg-brand/10 flex items-center justify-center text-brand">
                 <Linkedin className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-[10px] text-brand-muted/70 font-bold uppercase">LinkedIn</p>
-                <p className="text-sm font-semibold text-brand-text">/in/alex-rivera</p>
+                <p className="text-sm font-semibold text-brand-text">{personal.contact.linkedin.split('/').pop()}</p>
               </div>
             </a>
             
             {/* GitHub */}
-            <a href="#" className="bg-brand-secondary/50 p-4 rounded-custom border border-brand-accent/50 flex items-center gap-4 hover:bg-brand-secondary transition-all">
+            <a href={`https://${personal.contact.github}`} target="_blank" rel="noopener noreferrer" className="bg-brand-secondary/50 p-4 rounded-custom border border-brand-accent/50 flex items-center gap-4 hover:bg-brand-secondary transition-all">
               <div className="w-10 h-10 rounded-full bg-brand/10 flex items-center justify-center text-brand">
                 <Github className="w-5 h-5" />
               </div>
               <div>
                 <p className="text-[10px] text-brand-muted/70 font-bold uppercase">GitHub</p>
-                <p className="text-sm font-semibold text-brand-text">@arivera-dev</p>
+                <p className="text-sm font-semibold text-brand-text">{personal.contact.github.split('/').pop()}</p>
               </div>
             </a>
 
@@ -52,7 +55,7 @@ export function Contact({ showContactInfo = true }: ContactProps) {
                   </div>
                   <div>
                     <p className="text-[10px] text-brand-muted/70 font-bold uppercase">Phone</p>
-                    <p className="text-sm font-semibold text-brand-text">+1 (555) 000-0000</p>
+                    <p className="text-sm font-semibold text-brand-text">{personal.contact.phone}</p>
                   </div>
                 </div>
                 <div className="bg-brand-secondary/50 p-4 rounded-custom border border-brand-accent/50 flex items-center gap-4 hover:bg-brand-secondary transition-all">
@@ -61,7 +64,7 @@ export function Contact({ showContactInfo = true }: ContactProps) {
                   </div>
                   <div>
                     <p className="text-[10px] text-brand-muted/70 font-bold uppercase">Address</p>
-                    <p className="text-sm font-semibold text-brand-text">123 Tech Lane, SF, CA</p>
+                    <p className="text-sm font-semibold text-brand-text">{personal.contact.location}</p>
                   </div>
                 </div>
               </>

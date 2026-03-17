@@ -1,10 +1,13 @@
 import { MapPin, Phone, Mail, User } from "lucide-react";
+import { cvData } from "@/data/cvData";
 
 interface HeroSectionProps {
   showContactInfo?: boolean;
 }
 
 export function HeroSection({ showContactInfo = true }: HeroSectionProps) {
+  const { personal } = cvData;
+
   return (
     <section className="relative mb-20 overflow-hidden" data-purpose="hero-section" id="hero">
       <div className="hero-dots absolute inset-0 z-0"></div>
@@ -17,32 +20,32 @@ export function HeroSection({ showContactInfo = true }: HeroSectionProps) {
           </div>
           
           <h1 className="text-4xl md:text-6xl font-extrabold leading-tight mb-4 text-brand-text">
-            Alex Rivera
+            {personal.name}
           </h1>
           
           <h2 className="text-2xl md:text-3xl font-bold text-brand mb-6">
-            Senior Software Engineer &amp; Systems Architect
+            {personal.title}
           </h2>
           
           <p className="text-brand-muted text-lg max-w-xl mb-8 leading-relaxed">
-            10+ years of experience architecting high-performance cloud infrastructure and distributed systems. Expert in scaling backend services to millions of concurrent users.
+            {cvData.summary}
           </p>
           
           <div className="flex flex-wrap gap-4 mb-10">
             <div className="flex items-center gap-2 text-sm text-brand-muted">
               <MapPin className="w-4 h-4 text-brand" />
-              <span>123 Tech Lane, San Francisco, CA</span>
+              <span>{personal.contact.location}</span>
             </div>
             
             <div className="flex items-center gap-2 text-sm text-brand-muted">
               <Mail className="w-4 h-4 text-brand" />
-              <span>hello@alexrivera.dev</span>
+              <span>{personal.contact.email}</span>
             </div>
             
             {showContactInfo && (
               <div className="flex items-center gap-2 text-sm text-brand-muted">
                 <Phone className="w-4 h-4 text-brand" />
-                <span>+1 (555) 000-0000</span>
+                <span>{personal.contact.phone}</span>
               </div>
             )}
           </div>
@@ -72,14 +75,22 @@ export function HeroSection({ showContactInfo = true }: HeroSectionProps) {
             <div className="w-full h-full rounded-[32px] overflow-hidden relative border border-brand-accent/50 bg-brand-secondary">
               
               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-brand-secondary">
-                <div className="w-24 h-24 rounded-full bg-brand-bg shadow-sm border border-brand-accent flex items-center justify-center mb-4">
-                  <User className="w-12 h-12 text-brand-muted" />
-                </div>
-                <p className="text-brand-muted font-bold uppercase tracking-widest text-[10px] mb-1">Professional Photo</p>
-                <p className="text-brand-muted/70 text-[10px]">Architecting systems since 2014</p>
+                {personal.photos.web ? (
+                  <img src={personal.photos.web} alt={personal.name} className="w-full h-full object-cover rounded-[32px]" />
+                ) : (
+                  <div className="w-24 h-24 rounded-full bg-brand-bg shadow-sm border border-brand-accent flex items-center justify-center mb-4">
+                    <User className="w-12 h-12 text-brand-muted" />
+                  </div>
+                )}
+                {!personal.photos.web && (
+                  <>
+                    <p className="text-brand-muted font-bold uppercase tracking-widest text-[10px] mb-1">Professional Photo</p>
+                    <p className="text-brand-muted/70 text-[10px]">Architecting systems since 2014</p>
+                  </>
+                )}
               </div>
               
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-bg/80 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 bg-gradient-to-t from-brand-bg/80 via-transparent to-transparent pointer-events-none"></div>
               
               <div className="absolute bottom-5 left-5 right-5">
                 <div className="flex items-center gap-3 bg-brand-bg/60 backdrop-blur-lg p-3 rounded-2xl border border-brand-accent shadow-sm transition-all duration-300 group-hover:bg-brand-bg/80">

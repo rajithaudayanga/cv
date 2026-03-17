@@ -1,27 +1,8 @@
-import { Database, Network, ShieldCheck } from "lucide-react";
-
-const projects = [
-  {
-    title: "High-Throughput Ledger Engine",
-    description: "Designed and implemented a double-entry bookkeeping engine handling 50k+ transactions per second with strict eventual consistency guarantees.",
-    tags: ["Go", "Kafka", "PostgreSQL"],
-    icon: <Database className="w-6 h-6" />,
-  },
-  {
-    title: "Auto-Scaling K8s Operator",
-    description: "Built a custom Kubernetes operator to manage stateful application scaling based on business-specific metrics, reducing idle compute costs by 22%.",
-    tags: ["Go", "Kubernetes API", "CRDs"],
-    icon: <Network className="w-6 h-6" />,
-  },
-  {
-    title: "Secure Gateway Mesh",
-    description: "Architected a zero-trust service mesh implementation for a multi-region cloud deployment, ensuring encrypted mTLS communication between 200+ microservices.",
-    tags: ["Istio", "Envoy", "Terraform"],
-    icon: <ShieldCheck className="w-6 h-6" />,
-  },
-];
+import { cvData } from "@/data/cvData";
 
 export function FeaturedProjects() {
+  const { projects } = cvData;
+
   return (
     <section className="py-20 border-t border-brand-accent/50" data-purpose="featured-projects" id="projects">
       <h3 className="text-xs font-bold uppercase tracking-widest text-brand mb-10 flex items-center gap-2">

@@ -1,29 +1,8 @@
-import { Code2, Server, Cloud, Database } from "lucide-react";
-
-const skillCategories = [
-  {
-    title: "Languages",
-    icon: <Code2 className="w-4 h-4 text-brand" />,
-    skills: ["Go", "Java", "Python", "TypeScript", "Rust"],
-  },
-  {
-    title: "Frameworks & Runtimes",
-    icon: <Server className="w-4 h-4 text-brand" />,
-    skills: ["Spring Boot", "Node.js", "Django", "React", "gRPC"],
-  },
-  {
-    title: "Cloud & DevOps",
-    icon: <Cloud className="w-4 h-4 text-brand" />,
-    skills: ["AWS (EKS, RDS, S3)", "Kubernetes", "Terraform", "Docker", "GitHub Actions"],
-  },
-  {
-    title: "Data & Infrastructure Tools",
-    icon: <Database className="w-4 h-4 text-brand" />,
-    skills: ["PostgreSQL", "Redis", "Kafka", "Prometheus", "Elasticsearch"],
-  },
-];
+import { cvData } from "@/data/cvData";
 
 export function Skills() {
+  const { skills: skillCategories } = cvData;
+
   return (
     <div className="lg:col-span-4" data-purpose="tech-stack" id="skills">
       <h3 className="text-xs font-bold uppercase tracking-widest text-brand mb-10 flex items-center gap-2">

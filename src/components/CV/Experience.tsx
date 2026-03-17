@@ -1,48 +1,8 @@
-const jobs = [
-  {
-    title: "Staff Software Engineer",
-    company: "TechCorp Solutions",
-    period: "2020 - Present",
-    bullets: [
-      "Led the architectural redesign of core payment processing engine, improving throughput by 40%.",
-      "Mentored a team of 12 backend engineers across 3 geographic locations.",
-      "Implemented automated security scanning for all CI/CD pipelines.",
-    ],
-  },
-  {
-    title: "Senior Backend Engineer",
-    company: "CloudScale Analytics",
-    period: "2016 - 2020",
-    bullets: [
-      "Implemented real-time data ingestion pipelines using Go and Kafka.",
-      "Reduced cloud infrastructure costs by 30% through Kubernetes node optimization and spot instance strategy.",
-    ],
-  },
-  {
-    title: "Software Engineer",
-    company: "StartUp Inc",
-    period: "2013 - 2016",
-    bullets: [
-      "Developed full-stack web applications using Python/Django and PostgreSQL.",
-      "Orchestrated initial migration from monolith to microservices to support rapid user growth.",
-    ],
-  },
-];
-
-const education = [
-  {
-    degree: "M.S. in Computer Science",
-    school: "Stanford University",
-    year: "Class of 2013",
-  },
-  {
-    degree: "B.S. in Software Engineering",
-    school: "University of California, Berkeley",
-    year: "Class of 2011",
-  },
-];
+import { cvData } from "@/data/cvData";
 
 export function Experience() {
+  const { experience: jobs, education } = cvData;
+
   return (
     <div className="lg:col-span-8" data-purpose="career-history">
       <h3 className="text-xs font-bold uppercase tracking-widest text-brand mb-10 flex items-center gap-2">
