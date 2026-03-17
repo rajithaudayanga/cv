@@ -74,4 +74,22 @@
     border-color: var(--color-brand) !important;
     --tw-ring-color: var(--color-brand) !important;
   }
+
+  /* Smooth scroll highlight effect */
+  @keyframes highlightFade {
+    0% {
+      background-color: color-mix(in srgb, var(--color-brand) 15%, transparent);
+      border-radius: var(--radius-custom);
+      box-shadow: 0 0 0 8px color-mix(in srgb, var(--color-brand) 15%, transparent);
+    }
+    100% {
+      background-color: transparent;
+      border-radius: var(--radius-custom);
+      box-shadow: 0 0 0 0 transparent;
+    }
+  }
+
+  .highlight-section {
+    animation: highlightFade 1.5s ease-out forwards;
+  }
 }

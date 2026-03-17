@@ -6,7 +6,7 @@ import { Skills } from "@/components/CV/Skills";
 import { FeaturedProjects } from "@/components/CV/FeaturedProjects";
 import { Contact } from "@/components/CV/Contact";
 import { Footer } from "@/components/CV/Footer";
-
+import { ScrollToTop } from "@/components/CV/ScrollToTop";
 export default function CVPage() {
   // We can toggle this based on search parameters or build flags later
   // True matches the "with Phone & Address" specific variations.
@@ -35,6 +35,7 @@ export default function CVPage() {
       </main>
       
       <Footer />
+      <ScrollToTop />
     </>
   );
 }

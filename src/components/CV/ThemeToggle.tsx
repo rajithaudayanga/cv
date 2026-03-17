@@ -9,6 +9,7 @@ export function ThemeToggle() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
+    // Prevent hydration mismatch by indicating component has mounted
     setMounted(true);
   }, []);
 
