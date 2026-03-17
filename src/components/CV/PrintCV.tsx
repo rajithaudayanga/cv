@@ -4,11 +4,41 @@ import React from "react";
 import { Mail, Phone, MapPin, Linkedin, Github, Briefcase, User } from "lucide-react";
 import { cvData } from "@/data/cvData";
 
+/**
+ * PrintCV Component
+ * Optimized for html2canvas/html2pdf by using explicit hex colors
+ * and avoiding modern CSS functions like color-mix, lab, or oklch.
+ */
 export const PrintCV = React.forwardRef<HTMLDivElement>((props, ref) => {
   const { personal, summary, experience, education, skills } = cvData;
 
+  // Design Tokens (Hardcoded Hex to ensure compatibility)
+  const COLORS = {
+    primary: "#2563EB",
+    dark: "#111827",
+    body: "#4B5563",
+    label: "#6B7280",
+    sidebarBg: "#F9FAFB",
+    divider: "#E5E7EB",
+    badgeBg: "#F3F4F6",
+    textLight: "#9CA3AF",
+    white: "#FFFFFF",
+    black: "#000000",
+  };
+
   return (
-    <div ref={ref} className="bg-white text-slate-900 font-sans print:p-0 w-[210mm] min-h-[297mm] mx-auto shadow-xl print:shadow-none">
+    <div 
+      ref={ref} 
+      style={{ 
+        backgroundColor: COLORS.white, 
+        color: "#0f172a", // slate-900 equivalent
+        fontFamily: "ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+        width: '210mm',
+        minHeight: '297mm',
+        margin: '0 auto',
+      }}
+      className="print:p-0 shadow-xl print:shadow-none"
+    >
       <style dangerouslySetInnerHTML={{ __html: `
         @page {
           size: A4;
@@ -20,61 +50,71 @@ export const PrintCV = React.forwardRef<HTMLDivElement>((props, ref) => {
         }
       `}} />
       
-      <div className="flex min-h-[297mm]">
-        {/* Left Column (Sidebar) - 30% width */}
-        <div className="w-[32%] bg-[#F9FAFB] border-r border-[#E5E7EB] p-8 flex flex-col gap-8">
+      <div style={{ display: 'flex', minHeight: '297mm' }}>
+        {/* Left Column (Sidebar) - 32% width */}
+        <div style={{ 
+          width: '32%', 
+          backgroundColor: COLORS.sidebarBg, 
+          borderRight: `1px solid ${COLORS.divider}`, 
+          padding: '2rem', 
+          display: 'flex', 
+          flexDirection: 'column', 
+          gap: '2rem' 
+        }}>
           {/* Profile Header Block */}
-          <div className="flex flex-col gap-4">
-             <div className="w-24 h-24 bg-[#E5E7EB] rounded-2xl flex items-center justify-center border border-[#D1D5DB] overflow-hidden">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+             <div style={{ 
+               width: '6rem', 
+               height: '6rem', 
+               backgroundColor: COLORS.divider, 
+               borderRadius: '1rem', 
+               display: 'flex', 
+               alignItems: 'center', 
+               justifyContent: 'center', 
+               border: `1px solid #D1D5DB`, 
+               overflow: 'hidden' 
+             }}>
                 {personal.photos.print ? (
-                  <img src={personal.photos.print} alt={personal.name} className="w-full h-full object-cover" />
+                  <img src={personal.photos.print} alt={personal.name} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 ) : (
-                  <User className="w-12 h-12 text-[#9CA3AF]" />
+                  <User size={48} color={COLORS.textLight} />
                 )}
              </div>
              <div>
-                <h1 className="text-2xl font-black tracking-tight text-[#2563EB] leading-none mb-1">{personal.name}</h1>
-                <p className="text-[10px] font-extrabold text-[#111827] uppercase tracking-[0.1em]">{personal.tagline}</p>
+                <h1 style={{ fontSize: '1.5rem', fontWeight: 900, letterSpacing: '-0.025em', color: COLORS.primary, lineHeight: 1, marginBottom: '0.25rem' }}>{personal.name}</h1>
+                <p style={{ fontSize: '10px', fontWeight: 800, color: COLORS.dark, textTransform: 'uppercase', letterSpacing: '0.1em' }}>{personal.tagline}</p>
              </div>
           </div>
 
           {/* Contact Section */}
           <section>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#6B7280] mb-5">Contact</h3>
-            <ul className="space-y-4 text-[11px] text-[#4B5563] font-medium">
-              <li className="flex items-center gap-3">
-                <div className="text-[#2563EB]"><Mail className="w-4 h-4" /></div>
-                <span>{personal.contact.email}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="text-[#2563EB]"><Phone className="w-4 h-4" /></div>
-                <span>{personal.contact.phone}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="text-[#2563EB]"><MapPin className="w-4 h-4" /></div>
-                <span>{personal.contact.location}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="text-[#2563EB]"><Linkedin className="w-4 h-4" /></div>
-                <span>{personal.contact.linkedin}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <div className="text-[#2563EB]"><Github className="w-4 h-4" /></div>
-                <span>{personal.contact.github}</span>
-              </li>
+            <h3 style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: COLORS.label, marginBottom: '1.25rem' }}>Contact</h3>
+            <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+              {[
+                { icon: <Mail size={16} />, text: personal.contact.email },
+                { icon: <Phone size={16} />, text: personal.contact.phone },
+                { icon: <MapPin size={16} />, text: personal.contact.location },
+                { icon: <Linkedin size={16} />, text: personal.contact.linkedin },
+                { icon: <Github size={16} />, text: personal.contact.github },
+              ].map((item, i) => (
+                <li key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', fontSize: '11px', color: COLORS.body, fontWeight: 500 }}>
+                  <div style={{ color: COLORS.primary }}>{item.icon}</div>
+                  <span>{item.text}</span>
+                </li>
+              ))}
             </ul>
           </section>
 
           {/* Technical Expertise */}
           <section>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#6B7280] mb-5">Expertise</h3>
-            <div className="space-y-5">
+            <h3 style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: COLORS.label, marginBottom: '1.25rem' }}>Expertise</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
               {skills.map((cat, idx) => (
                 <div key={idx}>
-                  <h4 className="text-[9px] font-bold text-[#9CA3AF] uppercase mb-2 tracking-widest">{cat.title}</h4>
-                  <div className="flex flex-wrap gap-1.5">
+                  <h4 style={{ fontSize: '9px', fontWeight: 'bold', color: COLORS.textLight, textTransform: 'uppercase', marginBottom: '0.5rem', letterSpacing: '0.05em' }}>{cat.title}</h4>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.375rem' }}>
                     {cat.skills.map(s => (
-                      <span key={s} className="text-[10px] bg-[#F3F4F6] text-[#374151] px-2 py-0.5 rounded-md font-semibold border border-[#E5E7EB]">{s}</span>
+                      <span key={s} style={{ fontSize: '10px', backgroundColor: COLORS.badgeBg, color: '#374151', padding: '0.125rem 0.5rem', borderRadius: '0.375rem', fontWeight: 600, border: `1px solid ${COLORS.divider}` }}>{s}</span>
                     ))}
                   </div>
                 </div>
@@ -84,51 +124,60 @@ export const PrintCV = React.forwardRef<HTMLDivElement>((props, ref) => {
 
           {/* Education */}
           <section>
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-[#6B7280] mb-5">Education</h3>
-            <div className="space-y-4">
+            <h3 style={{ fontSize: '10px', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: COLORS.label, marginBottom: '1.25rem' }}>Education</h3>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
               {education.map((edu, idx) => (
                 <div key={idx}>
-                  <p className="text-[11px] font-bold text-[#111827] leading-tight">{edu.degree}</p>
-                  <p className="text-[10px] text-[#2563EB] font-bold mt-0.5">{edu.school}</p>
-                  <p className="text-[9px] text-[#9CA3AF] font-bold uppercase mt-1">{edu.year}</p>
+                  <p style={{ fontSize: '11px', fontWeight: 'bold', color: COLORS.dark, lineHeight: 1.25 }}>{edu.degree}</p>
+                  <p style={{ fontSize: '10px', color: COLORS.primary, fontWeight: 'bold', marginTop: '0.125rem' }}>{edu.school}</p>
+                  <p style={{ fontSize: '9px', color: COLORS.textLight, fontWeight: 'bold', textTransform: 'uppercase', marginTop: '0.25rem' }}>{edu.year}</p>
                 </div>
               ))}
             </div>
           </section>
         </div>
 
-        {/* Right Column (Main Content) - 70% width */}
-        <div className="w-[68%] p-10 flex flex-col gap-10">
+        {/* Right Column (Main Content) - 68% width */}
+        <div style={{ width: '68%', padding: '2.5rem', display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
           {/* Summary Section */}
           <section>
-            <div className="flex items-center gap-3 mb-6">
-               <div className="text-[#2563EB]"><User className="w-5 h-5" strokeWidth={2.5} /></div>
-               <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[#111827]">Professional Summary</h3>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
+               <div style={{ color: COLORS.primary }}><User size={20} strokeWidth={2.5} /></div>
+               <h3 style={{ fontSize: '0.875rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: COLORS.dark }}>Professional Summary</h3>
             </div>
-            <p className="text-[#4B5563] text-xs leading-[1.7] text-justify">{summary}</p>
+            <p style={{ color: COLORS.body, fontSize: '12px', lineHeight: 1.7, textAlign: 'justify', margin: 0 }}>{summary}</p>
           </section>
 
           {/* Experience Section */}
           <section>
-            <div className="flex items-center gap-3 mb-8">
-               <div className="text-[#2563EB]"><Briefcase className="w-5 h-5" strokeWidth={2.5} /></div>
-               <h3 className="text-sm font-black uppercase tracking-[0.2em] text-[#111827]">Professional Experience</h3>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '2rem' }}>
+               <div style={{ color: COLORS.primary }}><Briefcase size={20} strokeWidth={2.5} /></div>
+               <h3 style={{ fontSize: '0.875rem', fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.2em', color: COLORS.dark }}>Professional Experience</h3>
             </div>
             
-            <div className="relative pl-6 space-y-10 border-l border-[#E5E7EB]">
+            <div style={{ position: 'relative', paddingLeft: '1.5rem', borderLeft: `1px solid ${COLORS.divider}`, display: 'flex', flexDirection: 'column', gap: '2.5rem' }}>
               {experience.map((job, idx) => (
-                <div key={idx} className="relative">
+                <div key={idx} style={{ position: 'relative' }}>
                   {/* Dot */}
-                  <div className="absolute -left-[31px] top-1.5 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#2563EB]"></div>
+                  <div style={{ 
+                    position: 'absolute', 
+                    left: '-31px', 
+                    top: '6px', 
+                    width: '10px', 
+                    height: '10px', 
+                    borderRadius: '9999px', 
+                    backgroundColor: COLORS.white, 
+                    border: `2px solid ${COLORS.primary}` 
+                  }}></div>
                   
-                  <div className="flex justify-between items-start mb-2">
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.5rem' }}>
                     <div>
-                      <h4 className="text-[13px] font-black text-[#111827] leading-none mb-1">{job.title}</h4>
-                      <p className="text-[11px] text-[#2563EB] font-bold">{job.company}</p>
+                      <h4 style={{ fontSize: '13px', fontWeight: 900, color: COLORS.dark, lineHeight: 1, marginBottom: '0.25rem' }}>{job.title}</h4>
+                      <p style={{ fontSize: '11px', color: COLORS.primary, fontWeight: 'bold', margin: 0 }}>{job.company}</p>
                     </div>
-                    <span className="text-[9px] font-black text-[#9CA3AF] uppercase tracking-wider">{job.period}</span>
+                    <span style={{ fontSize: '9px', fontWeight: 900, color: COLORS.textLight, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{job.period}</span>
                   </div>
-                  <ul className="list-disc pl-4 space-y-1.5 text-[11px] text-[#4B5563] leading-normal">
+                  <ul style={{ listStyle: 'disc', paddingLeft: '1rem', margin: 0, display: 'flex', flexDirection: 'column', gap: '0.375rem', fontSize: '11px', color: COLORS.body, lineHeight: 'normal' }}>
                     {job.bullets.map((b, i) => <li key={i}>{b}</li>)}
                   </ul>
                 </div>
@@ -136,9 +185,9 @@ export const PrintCV = React.forwardRef<HTMLDivElement>((props, ref) => {
             </div>
           </section>
 
-          {/* Education - Alt placement (optional if sidebar too full) or extra info */}
-          <section className="mt-auto border-t border-[#F3F4F6] pt-6">
-            <div className="flex items-center justify-between text-[8px] text-[#9CA3AF] font-bold uppercase tracking-widest">
+          {/* Footer extra info */}
+          <section style={{ marginTop: 'auto', borderTop: `1px solid #F3F4F6`, paddingTop: '1.5rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '8px', color: COLORS.textLight, fontWeight: 900, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
                 <span>{personal.contact.location}</span>
                 <span>Generated by {personal.name} CV Portfolio</span>
             </div>

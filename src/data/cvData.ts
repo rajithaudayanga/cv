@@ -61,8 +61,8 @@ export const cvData: CVData = {
     title: "Senior Software Engineer & Systems Architect",
     tagline: "Senior Tech Lead",
     photos: {
-      web: "/photos/profile-web.jpg", // Path to web-optimized photo
-      print: "/photos/profile-print.jpg", // Path to high-res print photo
+      web: "/photos/profile.png", // Path to web-optimized photo
+      print: "/photos/profile.png", // Path to high-res print photo
     },
     contact: {
       email: "hello@alexrivera.dev",
