@@ -16,7 +16,7 @@ export function HeroSection({ data, showContactInfo = true }: HeroSectionProps) 
       <div className="hero-dots absolute inset-0 z-0"></div>
       <div className="relative z-10 flex flex-col md:flex-row items-center gap-12">
         {/* Hero Text Content */}
-        <div className="flex-1" data-purpose="hero-content">
+        <div className="order-2 flex-1 md:order-1" data-purpose="hero-content">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand/10 border border-brand/20 text-brand text-[10px] font-bold uppercase tracking-wider mb-6">
             <span className="w-2 h-2 rounded-full bg-brand animate-pulse"></span>
             OPEN TO TECH LEAD ROLES
@@ -66,7 +66,7 @@ export function HeroSection({ data, showContactInfo = true }: HeroSectionProps) 
         </div>
 
         {/* Hero Image Frame */}
-        <div className="flex-1 relative w-full md:w-auto" data-purpose="hero-image-container">
+        <div className="order-1 relative w-full flex-1 md:order-2 md:w-auto" data-purpose="hero-image-container">
           <div className="aspect-square w-full max-w-[380px] mx-auto bg-brand-secondary/50 rounded-[40px] border border-brand-accent/30 p-3 relative group photo-frame-gradient shadow-2xl shadow-black/20 dark:shadow-black/50">
             <div className="absolute -top-4 -right-4 size-24 bg-brand/10 rounded-full blur-2xl"></div>
             <div className="absolute -bottom-4 -left-4 size-32 bg-brand-bg/50 rounded-full blur-3xl"></div>
