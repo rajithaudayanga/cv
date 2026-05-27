@@ -9,7 +9,7 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ data, showContactInfo = true }: HeroSectionProps) {
-  const { personal } = data;
+  const { personal, heroMetrics } = data;
 
   return (
     <section className="relative mb-20 overflow-hidden" data-purpose="hero-section" id="hero">
@@ -53,21 +53,16 @@ export function HeroSection({ data, showContactInfo = true }: HeroSectionProps) 
             )}
           </div>
 
-          {/* Hero Metrics */}
-          <div className="grid grid-cols-3 gap-6 border-t border-brand-accent/50 pt-8" data-purpose="hero-stats">
-            <div>
-              <p className="text-[10px] uppercase text-brand-muted font-bold mb-1 tracking-widest">Experience</p>
-              <h3 className="text-xl font-bold text-brand-text">10+ Years</h3>
+          {heroMetrics.length > 0 ? (
+            <div className="grid gap-6 border-t border-brand-accent/50 pt-8 sm:grid-cols-2 lg:grid-cols-3" data-purpose="hero-stats">
+              {heroMetrics.map((metric, index) => (
+                <div key={`${metric.label}-${index}`}>
+                  <p className="mb-1 text-[10px] font-bold uppercase tracking-widest text-brand-muted">{metric.label}</p>
+                  <h3 className="text-xl font-bold text-brand-text">{metric.value}</h3>
+                </div>
+              ))}
             </div>
-            <div>
-              <p className="text-[10px] uppercase text-brand-muted font-bold mb-1 tracking-widest">Systems Built</p>
-              <h3 className="text-xl font-bold text-brand-text">50+ Apps</h3>
-            </div>
-            <div>
-              <p className="text-[10px] uppercase text-brand-muted font-bold mb-1 tracking-widest">Reliability</p>
-              <h3 className="text-xl font-bold text-brand-text">99.99%</h3>
-            </div>
-          </div>
+          ) : null}
         </div>
 
         {/* Hero Image Frame */}
@@ -100,21 +95,6 @@ export function HeroSection({ data, showContactInfo = true }: HeroSectionProps) 
               </div>
               
               <div className="absolute inset-0 bg-gradient-to-t from-brand-bg/80 via-transparent to-transparent pointer-events-none"></div>
-              
-              <div className="absolute bottom-5 left-5 right-5">
-                <div className="flex items-center gap-3 bg-brand-bg/60 backdrop-blur-lg p-3 rounded-2xl border border-brand-accent shadow-sm transition-all duration-300 group-hover:bg-brand-bg/80">
-                  <div className="flex -space-x-1.5">
-                    <div className="w-7 h-7 rounded-full border-2 border-brand-bg bg-brand-secondary overflow-hidden flex items-center justify-center">
-                      <User className="w-3.5 h-3.5 text-brand-muted" />
-                    </div>
-                    <div className="w-7 h-7 rounded-full border-2 border-brand-bg bg-brand flex items-center justify-center text-[9px] font-bold text-white shadow-sm">+5</div>
-                  </div>
-                  <div className="text-[11px]">
-                    <p className="text-brand-text font-bold leading-tight">Project Lead</p>
-                    <p className="text-brand-muted leading-tight">Fortune 500 Companies</p>
-                  </div>
-                </div>
-              </div>
             </div>
           </div>
         </div>

@@ -60,6 +60,11 @@ export interface Project {
   icon: CVIconKey;
 }
 
+export interface HeroMetric {
+  label: string;
+  value: string;
+}
+
 export interface CVDocumentData {
   personal: {
     name: string;
@@ -69,6 +74,7 @@ export interface CVDocumentData {
     contact: ContactInfo;
   };
   summary: string;
+  heroMetrics: HeroMetric[];
   experience: Job[];
   education: Education[];
   skills: SkillCategory[];
@@ -96,6 +102,12 @@ const cvDocumentSchema = z.object({
     }),
   }),
   summary: z.string(),
+  heroMetrics: z.array(
+    z.object({
+      label: z.string(),
+      value: z.string(),
+    }),
+  ),
   experience: z.array(
     z.object({
       title: z.string(),
@@ -160,6 +172,11 @@ export const seedCvDocument: CVDocumentData = {
   },
   summary:
     "Passionate about architecting distributed systems that scale effortlessly. 10+ years of experience architecting high-performance cloud infrastructure and distributed systems. Expert in scaling backend services to millions of concurrent users and bridging the gap between complex business requirements and high-performance technical implementations.",
+  heroMetrics: [
+    { label: "Experience", value: "10+ Years" },
+    { label: "Systems Built", value: "50+ Apps" },
+    { label: "Reliability", value: "99.99%" },
+  ],
   experience: [
     {
       title: "Staff Software Engineer",
@@ -316,6 +333,10 @@ export function cloneSeedCvDocument(): CVDocumentData {
       },
     },
     summary: seedCvDocument.summary,
+    heroMetrics: seedCvDocument.heroMetrics.map((metric) => ({
+      label: metric.label,
+      value: metric.value,
+    })),
     experience: seedCvDocument.experience.map((job) => ({
       title: job.title,
       company: job.company,
@@ -367,6 +388,16 @@ export function normalizeCvDocument(input: unknown): CVDocumentData {
       },
     },
     summary: stringValue(source.summary, fallback.summary),
+    heroMetrics: Array.isArray(source.heroMetrics)
+      ? source.heroMetrics.map((entry, index) => {
+          const record = asRecord(entry);
+          const base = fallback.heroMetrics[index] ?? fallback.heroMetrics[fallback.heroMetrics.length - 1];
+          return {
+            label: stringValue(record.label, base.label),
+            value: stringValue(record.value, base.value),
+          };
+        })
+      : fallback.heroMetrics,
     experience: Array.isArray(source.experience)
       ? source.experience.map((entry, index) => {
           const record = asRecord(entry);

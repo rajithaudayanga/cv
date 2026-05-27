@@ -9,6 +9,7 @@ import {
   type CVDocumentData,
   type CVIconKey,
   type Education,
+  type HeroMetric,
   type Job,
   type MediaAsset,
   type Project,
@@ -45,6 +46,11 @@ const emptyProject: Project = {
   description: "",
   tags: [""],
   icon: "database",
+};
+
+const emptyHeroMetric: HeroMetric = {
+  label: "",
+  value: "",
 };
 
 function parseLines(value: string) {
@@ -482,6 +488,62 @@ export function AdminContentEditor() {
 
       <SectionCard title="Summary" description="Primary summary text used in the hero, the summary section, and PDF exports.">
         <textarea className={`${fieldClassName()} min-h-36`} value={draft.summary} onChange={(event) => updateDraft((current) => ({ ...current, summary: event.target.value }))} />
+      </SectionCard>
+
+      <SectionCard title="Hero metrics" description="Short stats shown in the hero section. These are managed dynamically from admin.">
+        <div className="space-y-3">
+          {draft.heroMetrics.map((metric, index) => (
+            <div key={`${metric.label}-${index}`} className="rounded-3xl border border-brand-accent/40 p-5">
+              <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
+                <input
+                  className={fieldClassName()}
+                  value={metric.label}
+                  onChange={(event) =>
+                    updateDraft((current) => ({
+                      ...current,
+                      heroMetrics: current.heroMetrics.map((item, itemIndex) =>
+                        itemIndex === index ? { ...item, label: event.target.value } : item,
+                      ),
+                    }))
+                  }
+                  placeholder="Metric label"
+                />
+                <input
+                  className={fieldClassName()}
+                  value={metric.value}
+                  onChange={(event) =>
+                    updateDraft((current) => ({
+                      ...current,
+                      heroMetrics: current.heroMetrics.map((item, itemIndex) =>
+                        itemIndex === index ? { ...item, value: event.target.value } : item,
+                      ),
+                    }))
+                  }
+                  placeholder="Metric value"
+                />
+                <button
+                  type="button"
+                  onClick={() =>
+                    updateDraft((current) => ({
+                      ...current,
+                      heroMetrics: current.heroMetrics.filter((_, itemIndex) => itemIndex !== index),
+                    }))
+                  }
+                  className="rounded-2xl border border-red-400/40 px-4 py-3 text-sm text-red-300"
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => updateDraft((current) => ({ ...current, heroMetrics: [...current.heroMetrics, emptyHeroMetric] }))}
+          className="rounded-full border border-brand-accent px-4 py-2 text-sm font-semibold"
+        >
+          Add hero metric
+        </button>
       </SectionCard>
 
       <SectionCard title="Experience" description="Add, remove, and reorder experience entries. Bullets are one per line.">
