@@ -1,7 +1,11 @@
-import { cvData } from "@/data/cvData";
+import type { Education, Job } from "@/lib/cv-schema";
 
-export function Experience() {
-  const { experience: jobs, education } = cvData;
+interface ExperienceProps {
+  experience: Job[];
+  education: Education[];
+}
+
+export function Experience({ experience: jobs, education }: ExperienceProps) {
 
   return (
     <div className="lg:col-span-8" data-purpose="career-history">

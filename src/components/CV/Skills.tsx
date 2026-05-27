@@ -1,7 +1,11 @@
-import { cvData } from "@/data/cvData";
+import { renderCvIcon } from "@/lib/cv-icons";
+import type { SkillCategory } from "@/lib/cv-schema";
 
-export function Skills() {
-  const { skills: skillCategories } = cvData;
+interface SkillsProps {
+  skills: SkillCategory[];
+}
+
+export function Skills({ skills: skillCategories }: SkillsProps) {
 
   return (
     <div className="lg:col-span-4" data-purpose="tech-stack" id="skills">
@@ -14,7 +18,7 @@ export function Skills() {
         {skillCategories.map((category, idx) => (
           <div key={idx}>
             <div className="flex items-center gap-2 mb-4">
-              {category.icon}
+              {renderCvIcon(category.icon, "w-4 h-4 text-brand")}
               <h4 className="font-bold text-sm text-brand-text">{category.title}</h4>
             </div>
             <div className="flex flex-wrap gap-2">

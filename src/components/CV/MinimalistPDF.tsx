@@ -1,5 +1,5 @@
-import { Document, Page, Text, View, StyleSheet, Font } from '@react-pdf/renderer';
-import { CVData } from '@/data/cvData';
+import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import type { CVData } from '@/data/cvData';
 
 // Register fonts if needed, but we'll use standard ones for maximum compatibility for now
 // Helvetica is built-in to react-pdf

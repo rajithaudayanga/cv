@@ -1,7 +1,11 @@
-import { cvData } from "@/data/cvData";
+import { renderCvIcon } from "@/lib/cv-icons";
+import type { Project } from "@/lib/cv-schema";
 
-export function FeaturedProjects() {
-  const { projects } = cvData;
+interface FeaturedProjectsProps {
+  projects: Project[];
+}
+
+export function FeaturedProjects({ projects }: FeaturedProjectsProps) {
 
   return (
     <section className="py-20 border-t border-brand-accent/50" data-purpose="featured-projects" id="projects">
@@ -14,7 +18,7 @@ export function FeaturedProjects() {
         {projects.map((project, idx) => (
           <div key={idx} className="glass-card p-6 rounded-custom group hover:border-brand/50 transition-all duration-300 flex flex-col h-full">
             <div className="w-10 h-10 bg-brand/10 rounded flex items-center justify-center text-brand mb-4 group-hover:scale-110 transition-transform">
-              {project.icon}
+              {renderCvIcon(project.icon, "w-6 h-6")}
             </div>
             <h4 className="text-xl font-bold text-brand-text mb-2">{project.title}</h4>
             <p className="text-brand-muted text-sm mb-4 leading-relaxed flex-grow">

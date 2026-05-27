@@ -1,12 +1,15 @@
+import Image from "next/image";
 import { MapPin, Phone, Mail, User } from "lucide-react";
-import { cvData } from "@/data/cvData";
+
+import type { CVDocumentData } from "@/lib/cv-schema";
 
 interface HeroSectionProps {
+  data: CVDocumentData;
   showContactInfo?: boolean;
 }
 
-export function HeroSection({ showContactInfo = true }: HeroSectionProps) {
-  const { personal } = cvData;
+export function HeroSection({ data, showContactInfo = true }: HeroSectionProps) {
+  const { personal } = data;
 
   return (
     <section className="relative mb-20 overflow-hidden" data-purpose="hero-section" id="hero">
@@ -28,7 +31,7 @@ export function HeroSection({ showContactInfo = true }: HeroSectionProps) {
           </h2>
           
           <p className="text-brand-muted text-lg max-w-xl mb-8 leading-relaxed">
-            {cvData.summary}
+            {data.summary}
           </p>
           
           <div className="flex flex-wrap gap-4 mb-10">
@@ -76,7 +79,13 @@ export function HeroSection({ showContactInfo = true }: HeroSectionProps) {
               
               <div className="absolute inset-0 flex flex-col items-center justify-center p-8 text-center bg-brand-secondary">
                 {personal.photos.web ? (
-                  <img src={personal.photos.web} alt={personal.name} className="w-full h-full object-cover rounded-[32px]" />
+                  <Image
+                    src={personal.photos.web}
+                    alt={personal.name}
+                    fill
+                    unoptimized
+                    className="object-cover rounded-[32px]"
+                  />
                 ) : (
                   <div className="w-24 h-24 rounded-full bg-brand-bg shadow-sm border border-brand-accent flex items-center justify-center mb-4">
                     <User className="w-12 h-12 text-brand-muted" />

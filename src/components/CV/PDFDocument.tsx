@@ -1,5 +1,6 @@
+/* eslint-disable jsx-a11y/alt-text */
 import { Document, Page, Text, View, StyleSheet, Image, Svg, Path, Circle } from '@react-pdf/renderer';
-import { CVData } from '@/data/cvData';
+import type { CVData } from '@/data/cvData';
 
 /**
  * PDFDocument Component

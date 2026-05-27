@@ -1,9 +1,11 @@
 import { Code2, Github, Linkedin } from "lucide-react";
-import { cvData } from "@/data/cvData";
+import type { CVDocumentData } from "@/lib/cv-schema";
 
-export function Footer() {
-  const { personal } = cvData;
+interface FooterProps {
+  personal: CVDocumentData["personal"];
+}
 
+export function Footer({ personal }: FooterProps) {
   return (
     <footer className="py-12 border-t border-brand-accent/50 bg-brand-bg/50" data-purpose="site-footer">
       <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">

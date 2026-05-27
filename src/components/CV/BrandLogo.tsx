@@ -1,10 +1,12 @@
 "use client";
 
 import { Code } from "lucide-react";
-import { cvData } from "@/data/cvData";
 
-export function BrandLogo() {
-  const { personal } = cvData;
+interface BrandLogoProps {
+  name: string;
+}
+
+export function BrandLogo({ name }: BrandLogoProps) {
   const scrollToTop = (e: React.MouseEvent) => {
     e.preventDefault();
     window.scrollTo({
@@ -24,7 +26,7 @@ export function BrandLogo() {
       <div className="w-7 h-7 bg-brand rounded flex items-center justify-center text-white flex-shrink-0">
         <Code className="w-4 h-4" strokeWidth={2.5} />
       </div>
-      <span className="font-bold text-lg tracking-tight text-brand-text">{personal.name} CV</span>
+      <span className="font-bold text-lg tracking-tight text-brand-text">{name} CV</span>
     </a>
   );
 }

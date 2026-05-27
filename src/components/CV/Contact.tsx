@@ -1,13 +1,12 @@
 import { Linkedin, Github, Phone, MapPin, Send } from "lucide-react";
-import { cvData } from "@/data/cvData";
+import type { CVDocumentData } from "@/lib/cv-schema";
 
 interface ContactProps {
+  personal: CVDocumentData["personal"];
   showContactInfo?: boolean;
 }
 
-export function Contact({ showContactInfo = true }: ContactProps) {
-  const { personal } = cvData;
-
+export function Contact({ personal, showContactInfo = true }: ContactProps) {
   return (
     <section className="py-20 border-t border-brand-accent/50" data-purpose="contact-section" id="contact">
       <div className="grid lg:grid-cols-2 gap-16 items-start">

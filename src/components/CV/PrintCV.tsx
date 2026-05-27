@@ -1,16 +1,21 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import React from "react";
 import { Mail, Phone, MapPin, Linkedin, Github, Briefcase, User } from "lucide-react";
-import { cvData } from "@/data/cvData";
+import type { CVDocumentData } from "@/lib/cv-schema";
 
 /**
  * PrintCV Component
  * Optimized for html2canvas/html2pdf by using explicit hex colors
  * and avoiding modern CSS functions like color-mix, lab, or oklch.
  */
-export const PrintCV = React.forwardRef<HTMLDivElement>((props, ref) => {
-  const { personal, summary, experience, education, skills } = cvData;
+interface PrintCVProps {
+  data: CVDocumentData;
+}
+
+export const PrintCV = React.forwardRef<HTMLDivElement, PrintCVProps>(({ data }, ref) => {
+  const { personal, summary, experience, education, skills } = data;
 
   // Design Tokens (Hardcoded Hex to ensure compatibility)
   const COLORS = {

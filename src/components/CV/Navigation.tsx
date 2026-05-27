@@ -4,17 +4,24 @@ import { MobileMenu } from "./MobileMenu";
 import { BrandLogo } from "./BrandLogo";
 
 interface NavigationProps {
+  name: string;
   onDownloadSidebar?: () => void;
   onDownloadMinimalist?: () => void;
+  isGenerating?: "sidebar" | "minimalist" | null;
 }
 
-export function Navigation({ onDownloadSidebar, onDownloadMinimalist }: NavigationProps) {
+export function Navigation({
+  name,
+  onDownloadSidebar,
+  onDownloadMinimalist,
+  isGenerating,
+}: NavigationProps) {
   return (
     <nav className="sticky top-0 w-full z-50 bg-brand-bg/90 backdrop-blur-md border-b border-brand-secondary/50" data-purpose="main-navigation">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         
         {/* Brand */}
-        <BrandLogo />
+        <BrandLogo name={name} />
         
         {/* Desktop Navigation */}
         <div className="hidden md:flex items-center gap-6 text-sm font-semibold text-brand-muted">
@@ -24,15 +31,17 @@ export function Navigation({ onDownloadSidebar, onDownloadMinimalist }: Navigati
             <div className="flex gap-2">
               <button 
                 onClick={onDownloadSidebar}
+                disabled={isGenerating !== null}
                 className="bg-brand-accent/20 text-brand px-3 py-1.5 rounded-custom border border-brand/20 hover:bg-brand/10 transition-all cursor-pointer text-xs"
               >
-                Sidebar PDF
+                {isGenerating === "sidebar" ? "Generating..." : "Sidebar PDF"}
               </button>
               <button 
                 onClick={onDownloadMinimalist}
+                disabled={isGenerating !== null}
                 className="bg-brand text-white px-3 py-1.5 rounded-custom hover:bg-brand-dark transition-all cursor-pointer text-xs shadow-sm shadow-brand/20"
               >
-                Minimalist PDF
+                {isGenerating === "minimalist" ? "Generating..." : "Minimalist PDF"}
               </button>
             </div>
           </div>
@@ -40,7 +49,7 @@ export function Navigation({ onDownloadSidebar, onDownloadMinimalist }: Navigati
 
 
         {/* Mobile Navigation */}
-        <MobileMenu />
+        <MobileMenu onDownloadMinimalist={onDownloadMinimalist} />
         
       </div>
     </nav>
