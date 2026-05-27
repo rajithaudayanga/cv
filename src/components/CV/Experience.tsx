@@ -15,7 +15,7 @@ export function Experience({ experience: jobs, education }: ExperienceProps) {
       </h3>
       
       <div className="relative pl-8 space-y-12">
-        <div className="timeline-line absolute left-0 top-2 bottom-0"></div>
+        <div className="timeline-line absolute left-1.5 top-[14px] bottom-0"></div>
         
         {jobs.map((job, index) => (
           <div key={index} className="relative">

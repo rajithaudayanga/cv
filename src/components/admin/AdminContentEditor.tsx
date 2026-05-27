@@ -493,7 +493,7 @@ export function AdminContentEditor() {
       <SectionCard title="Hero metrics" description="Short stats shown in the hero section. These are managed dynamically from admin.">
         <div className="space-y-3">
           {draft.heroMetrics.map((metric, index) => (
-            <div key={`${metric.label}-${index}`} className="rounded-3xl border border-brand-accent/40 p-5">
+            <div key={index} className="rounded-3xl border border-brand-accent/40 p-5">
               <div className="grid gap-4 md:grid-cols-[1fr_1fr_auto]">
                 <input
                   className={fieldClassName()}
@@ -548,7 +548,7 @@ export function AdminContentEditor() {
 
       <SectionCard title="Experience" description="Add, remove, and reorder experience entries. Bullets are one per line.">
         {draft.experience.map((job, index) => (
-          <div key={`${job.title}-${index}`} className="rounded-3xl border border-brand-accent/40 p-5">
+          <div key={index} className="rounded-3xl border border-brand-accent/40 p-5">
             <div className="mb-4 flex flex-wrap gap-2">
               <button type="button" onClick={() => updateDraft((current) => { const next = [...current.experience]; if (index > 0) { [next[index - 1], next[index]] = [next[index], next[index - 1]]; } return { ...current, experience: next }; })} className="rounded-full border border-brand-accent px-3 py-1 text-xs">Move up</button>
               <button type="button" onClick={() => updateDraft((current) => { const next = [...current.experience]; if (index < next.length - 1) { [next[index + 1], next[index]] = [next[index], next[index + 1]]; } return { ...current, experience: next }; })} className="rounded-full border border-brand-accent px-3 py-1 text-xs">Move down</button>
@@ -569,7 +569,7 @@ export function AdminContentEditor() {
 
       <SectionCard title="Education" description="Academic entries shown in the experience column and PDF outputs.">
         {draft.education.map((entry, index) => (
-          <div key={`${entry.degree}-${index}`} className="grid gap-4 rounded-3xl border border-brand-accent/40 p-5 md:grid-cols-4">
+          <div key={index} className="grid gap-4 rounded-3xl border border-brand-accent/40 p-5 md:grid-cols-4">
             <input className={fieldClassName()} value={entry.degree} onChange={(event) => updateDraft((current) => ({ ...current, education: current.education.map((item, itemIndex) => itemIndex === index ? { ...item, degree: event.target.value } : item) }))} placeholder="Degree" />
             <input className={fieldClassName()} value={entry.school} onChange={(event) => updateDraft((current) => ({ ...current, education: current.education.map((item, itemIndex) => itemIndex === index ? { ...item, school: event.target.value } : item) }))} placeholder="School" />
             <input className={fieldClassName()} value={entry.year} onChange={(event) => updateDraft((current) => ({ ...current, education: current.education.map((item, itemIndex) => itemIndex === index ? { ...item, year: event.target.value } : item) }))} placeholder="Year" />
@@ -581,7 +581,7 @@ export function AdminContentEditor() {
 
       <SectionCard title="Skills" description="Choose an icon key and list skills separated by commas.">
         {draft.skills.map((category, index) => (
-          <div key={`${category.title}-${index}`} className="rounded-3xl border border-brand-accent/40 p-5">
+          <div key={index} className="rounded-3xl border border-brand-accent/40 p-5">
             <div className="grid gap-4 md:grid-cols-[1fr_180px_auto]">
               <input className={fieldClassName()} value={category.title} onChange={(event) => updateDraft((current) => ({ ...current, skills: current.skills.map((item, itemIndex) => itemIndex === index ? { ...item, title: event.target.value } : item) }))} placeholder="Category title" />
               <select className={fieldClassName()} value={category.icon} onChange={(event) => updateDraft((current) => ({ ...current, skills: current.skills.map((item, itemIndex) => itemIndex === index ? { ...item, icon: event.target.value as CVIconKey } : item) }))}>
@@ -600,7 +600,7 @@ export function AdminContentEditor() {
 
       <SectionCard title="Projects" description="Featured project cards for the public CV. Tags are comma separated.">
         {draft.projects.map((project, index) => (
-          <div key={`${project.title}-${index}`} className="rounded-3xl border border-brand-accent/40 p-5">
+          <div key={index} className="rounded-3xl border border-brand-accent/40 p-5">
             <div className="grid gap-4 md:grid-cols-[1fr_180px_auto]">
               <input className={fieldClassName()} value={project.title} onChange={(event) => updateDraft((current) => ({ ...current, projects: current.projects.map((item, itemIndex) => itemIndex === index ? { ...item, title: event.target.value } : item) }))} placeholder="Project title" />
               <select className={fieldClassName()} value={project.icon} onChange={(event) => updateDraft((current) => ({ ...current, projects: current.projects.map((item, itemIndex) => itemIndex === index ? { ...item, icon: event.target.value as CVIconKey } : item) }))}>
