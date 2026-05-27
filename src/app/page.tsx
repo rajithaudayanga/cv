@@ -9,33 +9,45 @@ import { Contact } from "@/components/CV/Contact";
 import { Footer } from "@/components/CV/Footer";
 import { ScrollToTop } from "@/components/CV/ScrollToTop";
 import { cvData } from "@/data/cvData";
+import { useState } from "react";
+
 
 export default function CVPage() {
-  const handleDownload = async () => {
+  const handleDownloadSidebar = async () => {
     try {
-      // Dynamic imports to avoid SSR issues with @react-pdf/renderer
       const { pdf } = await import("@react-pdf/renderer");
       const { CVDocument } = await import("@/components/CV/PDFDocument");
-      
-      // Generate the PDF blob
       const blob = await pdf(<CVDocument data={cvData} />).toBlob();
-      
-      // Create a URL for the blob
       const url = URL.createObjectURL(blob);
-      
-      // Create a temporary link and trigger download
       const link = document.createElement("a");
       link.href = url;
-      link.download = `${cvData.personal.name.replace(/\s+/g, "_")}_CV.pdf`;
+      link.download = `${cvData.personal.name.replace(/\s+/g, "_")}_CV_Sidebar.pdf`;
       document.body.appendChild(link);
       link.click();
-      
-      // Cleanup
       document.body.removeChild(link);
       URL.revokeObjectURL(url);
     } catch (error) {
       console.error("PDF generation failed:", error);
-      alert("Failed to generate PDF. Please try again.");
+      alert("Failed to generate Sidebar PDF.");
+    }
+  };
+
+  const handleDownloadMinimalist = async () => {
+    try {
+      const { pdf } = await import("@react-pdf/renderer");
+      const { MinimalistPDF } = await import("@/components/CV/MinimalistPDF");
+      const blob = await pdf(<MinimalistPDF data={cvData} />).toBlob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${cvData.personal.name.replace(/\s+/g, "_")}_CV_Minimalist.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    } catch (error) {
+      console.error("PDF generation failed:", error);
+      alert("Failed to generate Minimalist PDF.");
     }
   };
 
@@ -43,7 +55,11 @@ export default function CVPage() {
 
   return (
     <div className="min-h-screen bg-brand-bg selection:bg-brand/20">
-      <Navigation onDownload={handleDownload} />
+      <Navigation 
+        onDownloadSidebar={handleDownloadSidebar} 
+        onDownloadMinimalist={handleDownloadMinimalist} 
+      />
+
       
       <main className="max-w-6xl mx-auto px-6 py-12 md:py-20 pt-24">
         <HeroSection showContactInfo={showContactInfo} />
